@@ -1,0 +1,4 @@
+   Compiling web-sys v0.3.107
+   Compiling biometric-server v0.1.0 (/mnt/samsung/RUST/biometric/server)
+   Compiling biometric-wasm v0.1.0 (/mnt/samsung/RUST/biometric/wasm)
+    Finished `release` profile [optimized] target(s) in 17.25s

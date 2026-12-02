@@ -1,0 +1,152 @@
+   Compiling biometric-server v0.1.0 (/mnt/samsung/RUST/biometric/server)
+error[E0061]: this function takes 1 argument but 0 arguments were supplied
+   --> server/src/inference.rs:16:33
+    |
+ 16 |         let yolo_face_session = Session::builder()?
+    |                                 ^^^^^^^^^^^^^^^^-- argument #1 of type `&Environment` is missing
+    |
+note: associated function defined here
+   --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ort-2.0.0-rc.15/src/session/mod.rs:159:9
+    |
+149 | impl Session {
+...
+159 |     pub fn builder(environment: &Environment) -> Result<SessionBuilder> {
+    |            ^^^^^^^
+help: provide the argument
+    |
+ 16 |         let yolo_face_session = Session::builder(/* &Environment */)?
+    |                                                  ++++++++++++++++++
+
+error[E0277]: `?` couldn't convert the error: `NonNull<OrtSessionOptions>: Sync` is not satisfied
+   --> server/src/inference.rs:17:69
+    |
+ 17 |             .with_optimization_level(GraphOptimizationLevel::Level3)?
+    |              -------------------------------------------------------^ `NonNull<OrtSessionOptions>` cannot be shared between threads safely
+    |              |
+    |              this can't be annotated with `?` because it has type `Result<_, ort::Error<SessionBuilder>>`
+    |
+    = help: within `ort::session::builder::SessionOptionsPointer`, the trait `Sync` is not implemented for `NonNull<OrtSessionOptions>`
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+note: required because it appears within the type `ort::session::builder::SessionOptionsPointer`
+   --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ort-2.0.0-rc.15/src/session/builder/mod.rs:245:19
+    |
+245 | pub(crate) struct SessionOptionsPointer(NonNull<ort_sys::OrtSessionOptions>);
+    |                   ^^^^^^^^^^^^^^^^^^^^^
+    = note: required for `Arc<ort::session::builder::SessionOptionsPointer>` to implement `Send`
+note: required because it appears within the type `SessionBuilder`
+   --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ort-2.0.0-rc.15/src/session/builder/mod.rs:65:12
+    |
+ 65 | pub struct SessionBuilder {
+    |            ^^^^^^^^^^^^^^
+note: required because it appears within the type `ort::Error<SessionBuilder>`
+   --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ort-2.0.0-rc.15/src/error.rs:75:12
+    |
+ 75 | pub struct Error<R = ()> {
+    |            ^^^^^
+    = note: required for `anyhow::Error` to implement `From<ort::Error<SessionBuilder>>`
+
+error[E0277]: `?` couldn't convert the error: `NonNull<OrtSessionOptions>: Sync` is not satisfied
+   --> server/src/inference.rs:18:45
+    |
+ 18 |             .with_intra_threads(num_threads)?
+    |              -------------------------------^ `NonNull<OrtSessionOptions>` cannot be shared between threads safely
+    |              |
+    |              this can't be annotated with `?` because it has type `Result<_, ort::Error<SessionBuilder>>`
+    |
+    = help: within `ort::session::builder::SessionOptionsPointer`, the trait `Sync` is not implemented for `NonNull<OrtSessionOptions>`
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+note: required because it appears within the type `ort::session::builder::SessionOptionsPointer`
+   --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ort-2.0.0-rc.15/src/session/builder/mod.rs:245:19
+    |
+245 | pub(crate) struct SessionOptionsPointer(NonNull<ort_sys::OrtSessionOptions>);
+    |                   ^^^^^^^^^^^^^^^^^^^^^
+    = note: required for `Arc<ort::session::builder::SessionOptionsPointer>` to implement `Send`
+note: required because it appears within the type `SessionBuilder`
+   --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ort-2.0.0-rc.15/src/session/builder/mod.rs:65:12
+    |
+ 65 | pub struct SessionBuilder {
+    |            ^^^^^^^^^^^^^^
+note: required because it appears within the type `ort::Error<SessionBuilder>`
+   --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ort-2.0.0-rc.15/src/error.rs:75:12
+    |
+ 75 | pub struct Error<R = ()> {
+    |            ^^^^^
+    = note: required for `anyhow::Error` to implement `From<ort::Error<SessionBuilder>>`
+
+error[E0061]: this function takes 1 argument but 0 arguments were supplied
+   --> server/src/inference.rs:21:35
+    |
+ 21 |         let fp_embedder_session = Session::builder()?
+    |                                   ^^^^^^^^^^^^^^^^-- argument #1 of type `&Environment` is missing
+    |
+note: associated function defined here
+   --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ort-2.0.0-rc.15/src/session/mod.rs:159:9
+    |
+149 | impl Session {
+...
+159 |     pub fn builder(environment: &Environment) -> Result<SessionBuilder> {
+    |            ^^^^^^^
+help: provide the argument
+    |
+ 21 |         let fp_embedder_session = Session::builder(/* &Environment */)?
+    |                                                    ++++++++++++++++++
+
+error[E0277]: `?` couldn't convert the error: `NonNull<OrtSessionOptions>: Sync` is not satisfied
+   --> server/src/inference.rs:22:69
+    |
+ 22 |             .with_optimization_level(GraphOptimizationLevel::Level3)?
+    |              -------------------------------------------------------^ `NonNull<OrtSessionOptions>` cannot be shared between threads safely
+    |              |
+    |              this can't be annotated with `?` because it has type `Result<_, ort::Error<SessionBuilder>>`
+    |
+    = help: within `ort::session::builder::SessionOptionsPointer`, the trait `Sync` is not implemented for `NonNull<OrtSessionOptions>`
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+note: required because it appears within the type `ort::session::builder::SessionOptionsPointer`
+   --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ort-2.0.0-rc.15/src/session/builder/mod.rs:245:19
+    |
+245 | pub(crate) struct SessionOptionsPointer(NonNull<ort_sys::OrtSessionOptions>);
+    |                   ^^^^^^^^^^^^^^^^^^^^^
+    = note: required for `Arc<ort::session::builder::SessionOptionsPointer>` to implement `Send`
+note: required because it appears within the type `SessionBuilder`
+   --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ort-2.0.0-rc.15/src/session/builder/mod.rs:65:12
+    |
+ 65 | pub struct SessionBuilder {
+    |            ^^^^^^^^^^^^^^
+note: required because it appears within the type `ort::Error<SessionBuilder>`
+   --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ort-2.0.0-rc.15/src/error.rs:75:12
+    |
+ 75 | pub struct Error<R = ()> {
+    |            ^^^^^
+    = note: required for `anyhow::Error` to implement `From<ort::Error<SessionBuilder>>`
+
+error[E0277]: `?` couldn't convert the error: `NonNull<OrtSessionOptions>: Sync` is not satisfied
+   --> server/src/inference.rs:23:45
+    |
+ 23 |             .with_intra_threads(num_threads)?
+    |              -------------------------------^ `NonNull<OrtSessionOptions>` cannot be shared between threads safely
+    |              |
+    |              this can't be annotated with `?` because it has type `Result<_, ort::Error<SessionBuilder>>`
+    |
+    = help: within `ort::session::builder::SessionOptionsPointer`, the trait `Sync` is not implemented for `NonNull<OrtSessionOptions>`
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+note: required because it appears within the type `ort::session::builder::SessionOptionsPointer`
+   --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ort-2.0.0-rc.15/src/session/builder/mod.rs:245:19
+    |
+245 | pub(crate) struct SessionOptionsPointer(NonNull<ort_sys::OrtSessionOptions>);
+    |                   ^^^^^^^^^^^^^^^^^^^^^
+    = note: required for `Arc<ort::session::builder::SessionOptionsPointer>` to implement `Send`
+note: required because it appears within the type `SessionBuilder`
+   --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ort-2.0.0-rc.15/src/session/builder/mod.rs:65:12
+    |
+ 65 | pub struct SessionBuilder {
+    |            ^^^^^^^^^^^^^^
+note: required because it appears within the type `ort::Error<SessionBuilder>`
+   --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ort-2.0.0-rc.15/src/error.rs:75:12
+    |
+ 75 | pub struct Error<R = ()> {
+    |            ^^^^^
+    = note: required for `anyhow::Error` to implement `From<ort::Error<SessionBuilder>>`
+
+Some errors have detailed explanations: E0061, E0277.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `biometric-server` (bin "biometric-server") due to 6 previous errors

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Биометрия: WebRTC + WASM + ONNX</title>
+    <style>
+        body { font-family: sans-serif; max-width: 760px; margin: 24px auto; line-height: 1.5; }
+        .row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+        button { padding: 8px 14px; cursor: pointer; }
+        .preview { display: flex; gap: 20px; margin-top: 16px; }
+        canvas, video { border: 1px solid #ccc; background: #f8f8f8; }
+    </style>
+</head>
+<body>
+    <h2>Потоковая биометрическая верификация (WebRTC DataChannel)</h2>
+
+    <div class="row">
+        <label>User ID: <input type="text" id="userIdInput" value="user_42"></label>
+        <button id="connectMockBtn">1. Подключить Mock-сканер</button>
+        <button id="connectUsbBtn">Подключить WebUSB</button>
+        <button id="connectHidBtn">Подключить WebHID</button>
+        <button id="startStreamBtn" disabled>2. Запустить WebRTC поток</button>
+    </div>
+
+    <div class="row">
+        <button id="touchFingerBtn" disabled>Приложить палец (Удерживать)</button>
+        <button id="enrollBtn" disabled>Зарегистрировать (Enrollment)</button>
+        <label>
+            <input type="checkbox" id="impostorCheckbox"> Имитировать чужой отпечаток
+        </label>
+    </div>
+
+    <p id="scannerStatus">Сканер не подключен</p>
+    <p id="verifyStatus"><strong>Статус:</strong> Ожидание запуска...</p>
+
+    <div class="preview">
+        <div>
+            <div>Камера (320x320)</div>
+            <video id="webcam" width="320" height="320" autoplay muted playsinline></video>
+        </div>
+        <div>
+            <div>Сенсор отпечатка (160x160)</div>
+            <canvas id="fpPreview" width="160" height="160"></canvas>
+        </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
